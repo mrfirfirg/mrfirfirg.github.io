@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Лестница демонов</title>
+<meta name="claude:search" content="Лестница прохождения демонов Geometry Dash от Easy Demon до Extreme Demon: шкала тиров, по два уровня на тире с запасом, фильтры навыков, пресеты, прогресс. Demon ladder, RU and EN.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Onest:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* layout: top bar; filters | ladder | presets; one tier card at a time. Single dark look. */
+:root{--bg:#0c1120;--panel:#111830;--chip:#1b2240;--bar:#252d4d;--line:#252d4a;--fg:#e9ecf7;--mute:#8f98b8;--blue:#7b8cff;--top:#553a57;--pink:#ff7a9c;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:radial-gradient(ellipse 45% 55% at 62% 30%,#353b4c88,transparent 70%),repeating-linear-gradient(118deg,transparent 0 90px,#ffffff05 90px 130px),var(--bg);background-attachment:fixed;color:var(--fg);font:14px/1.5 Onest,system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:Unbounded,Onest,sans-serif;margin:0;line-height:1.2}
+.mono,.big{font-family:'JetBrains Mono',monospace}
+button,input,select{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 11px;min-width:0}
+button{cursor:pointer;font-weight:500}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+header.bar{border-bottom:1px solid var(--line);background:#0c1120ee}
+.in{max-width:1760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar .in{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:7px;max-width:1208px}
+.logo{font-size:16px;margin-right:auto}
+.logo i{display:inline-block;width:24px;height:24px;border-radius:7px;background:var(--blue);vertical-align:-6px;margin-right:10px;transform:rotate(0)}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;padding:2px}.seg button{border:0;padding:3px 10px;font:700 12px 'JetBrains Mono',monospace;background:none}
+.seg button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.layout{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1048px) minmax(0,294px);gap:40px;justify-content:center;padding-block:36px 60px}
+.center{grid-column:2;grid-row:1;min-width:0}#left{grid-column:1;grid-row:1}#right{grid-column:3;grid-row:1}
+aside{display:flex;flex-direction:column;gap:14px;min-width:0;padding-top:16px}
+aside h2{font-size:15px}aside h3{font-size:13px;font-family:Onest,sans-serif;color:var(--mute);margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.skills button{background:var(--chip)}.skills button[aria-pressed=true]{background:var(--blue);color:#0c1120}
+.note{color:var(--mute);font-size:13px}
+.hero{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+h1{font-size:clamp(28px,4.2vw,46px)}h1 em{font-style:normal;color:var(--blue)}
+.lead{color:#b4bcd8;max-width:580px;font-size:15px}
+.stats{display:grid;grid-template-columns:auto auto;gap:6px 36px;align-content:start;min-width:200px;color:var(--mute)}
+.stats b{display:block;color:var(--fg)}.big{font-size:24px}
+.track{grid-column:1/-1;height:6px;background:var(--bar);border-radius:6px;overflow:hidden}.track i{display:block;height:100%;background:var(--blue);width:0}
+.scroll{overflow-x:auto;margin-top:28px}
+#chart{display:flex;gap:3px;align-items:flex-end;height:142px;min-width:420px;border-bottom:1px solid var(--line)}
+#chart button{flex:1;padding:0 0 4px;border:0;border-radius:4px 4px 0 0;background:var(--bar);display:flex;align-items:flex-end;justify-content:center;font:500 11px 'JetBrains Mono',monospace}
+#chart .last{background:var(--top);color:var(--pink)}
+#chart [aria-current=true]{background:var(--blue);color:#0c1120}
+#chart button.hit{box-shadow:inset 0 3px 0 var(--fg)}
+.ends,.tnav{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.ends{color:var(--mute);font-size:12px;margin-top:8px}
+.tnav{margin-block:22px;flex-wrap:wrap}.tnav input{flex:1 1 180px;max-width:300px}
+.side{display:flex;gap:10px;align-items:center;color:var(--mute);font-size:12px}.side b{display:block;color:var(--fg);font-size:14px}
+.card{background:#111830f2;border:1px solid var(--line);border-radius:12px;padding:20px 24px}
+.chead{display:flex;gap:16px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.num{font:700 clamp(40px,6vw,60px)/1 Unbounded,sans-serif;color:var(--blue)}
+.chead h2{font-size:21px}.chead .r{margin-left:auto;text-align:right;color:var(--mute)}
+.here{background:#7b8cff22;color:var(--blue);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700}
+.lv{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:6px 18px;padding-block:20px;border-bottom:1px solid var(--line)}
+.lv:last-child{border-bottom:0}
+.lv input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--blue)}
+.lv h3{font-size:16px;font-family:Onest,sans-serif;overflow-wrap:anywhere}.lv h3 small{font-weight:400;color:var(--mute);margin-left:10px}
+.lv.done h3{color:var(--blue)}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:12px;margin:8px 6px 8px 0}
+.meta{display:flex;gap:24px;text-align:right;color:var(--mute);font-size:12px}.meta b{display:block;color:var(--fg);font-size:13px;margin-top:6px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--mute);font-size:13px}
+details{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+summary{cursor:pointer;font-weight:700}details>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.fx .card{box-shadow:0 20px 60px #0008}
+.anim .track i{transition:width .4s}.anim #chart button{transition:background .25s}
+@media(prefers-reduced-motion:reduce){.anim *{transition:none!important}}
+@media(max-width:1250px){.layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:900px;gap:24px}.center{grid-column:1/-1;grid-row:1}#left{grid-column:1;grid-row:2}#right{grid-column:2;grid-row:2}}
+@media(max-width:600px){#left,#right{grid-column:1/-1}#right{grid-row:3}.card{padding:14px}.lv{grid-template-columns:24px minmax(0,1fr)}.meta{grid-column:2;text-align:left;order:3}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="in">
+  <span class="logo"><i></i>Demon Ladder</span>
+  <button id="logBtn" data-t="log"></button>
+  <span class="seg"><button id="en">EN</button><button id="ru">RU</button></span>
+  <button id="gear" aria-label="Settings">⚙</button>
+</div></header>
+<div class="in layout">
+<main class="center">
+  <div class="hero">
+    <div><h1 id="title"></h1><p class="lead" id="lead"></p></div>
+    <div class="stats">
+      <div><span data-t="beaten"></span><b class="big" id="sCount"></b></div>
+      <div><span data-t="tier"></span><b id="sTier"></b></div>
+      <div style="grid-column:1/-1"><span data-t="progress"></span> <span class="mono" id="sPct"></span></div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+  </div>
+  <div class="scroll"><div id="chart"></div></div>
+  <div class="ends"><span data-t="easyEnd"></span><span data-t="hardEnd"></span></div>
+  <div class="tnav">
+    <div class="side"><button id="prev">‹</button><div><span data-t="below"></span><b id="bName"></b></div></div>
+    <input id="q" type="search">
+    <div class="side" style="text-align:right"><div><span data-t="above"></span><b id="aName"></b></div><button id="nxt">›</button></div>
+  </div>
+  <div class="card" id="card"></div>
+  <details id="dSet"><summary data-t="settings"></summary><div>
+    <label><input type="checkbox" id="oFilters"> <span data-t="filters"></span></label>
+    <label><input type="checkbox" id="oPre"> <span data-t="presets"></span></label>
+    <label><input type="checkbox" id="oFx"> <span data-t="oFx"></span></label>
+    <label><input type="checkbox" id="oAnim"> <span data-t="oAnim"></span></label></div></details>
+  <details><summary data-t="reserve"></summary><div><input id="aname" maxlength="40"><select id="atier"></select><button id="aadd" data-t="add"></button><div id="alist" class="chips"></div></div></details>
+  <details><summary data-t="save"></summary><div><span class="note" data-t="how"></span><input id="code"><button id="exp" data-t="exp"></button><button id="load" data-t="imp"></button><button id="reset" data-t="reset"></button><span id="msg" role="status"></span></div></details>
+  <details id="dLog"><summary data-t="log"></summary><div data-t="logText"></div></details>
+</main>
+<aside id="left">
+  <h2 data-t="filters"></h2><h3 data-t="train"></h3><div class="chips skills" id="skills"></div><div class="note" data-t="trainNote"></div>
+  <h3 data-t="first"></h3><div class="chips" id="modes"></div><div class="note" data-t="firstNote"></div>
+  <h3 data-t="hardest"></h3><select id="hard"></select>
+</aside>
+<aside id="right">
+  <h2 data-t="presets"></h2><h3 data-t="saved"></h3><div class="chips" id="plist"></div>
+  <input id="pname"><button id="padd" data-t="psave"></button>
+  <h3 data-t="openT"></h3><input id="pcode"><button id="popen" data-t="open"></button><span id="pmsg" role="status"></span>
+</aside>
+</div>
+<script>
+const T={"ru": {"title": "Лестница к <em>экстриму</em>", "beaten": "Пройдено", "tier": "Текущий тир", "progress": "Прогресс", "easyEnd": "Легче · Easy Demon", "hardEnd": "Extreme Demon · Сложнее", "below": "Тир ниже", "above": "Тир выше", "first1": "это первый тир", "last": "это последний тир", "search": "Найти уровень", "filters": "Фильтры", "train": "Тренировать навык", "trainNote": "Выберите навыки: на шкале отметятся тиры, где есть такие уровни, и они покажутся первыми.", "first": "«Пропустить» ставит сначала", "firstNote": "Какой уровень из запаса заменит пропущенный. Выбранный навык всё равно важнее.", "similar": "Похожий", "easier": "Легче", "harder": "Сложнее", "hardest": "Мой самый сложный", "none": "ещё нет", "presets": "Пресеты", "saved": "Сохранённые", "empty": "Пока пусто. Выберите фильтры и сохраните их.", "pname": "Название пресета", "psave": "Сохранить", "openT": "Открыть пресет", "pcode": "Вставьте код", "open": "Открыть", "pbad": "Код пресета не распознан.", "here": "вы здесь", "of": "из", "tierW": "тир", "skip": "Пропустить", "undo": "Вернуть пропущенные", "res": "в запасе", "pos": "Позиция", "diff": "Сложность", "settings": "Настройки", "oFx": "Эффекты", "oAnim": "Анимации", "reserve": "Мои уровни", "add": "Добавить", "aname": "Название уровня", "remove": "Удалить", "save": "Перенос прогресса", "how": "Порядок уровней примерный. Прогресс хранится в этом браузере.", "exp": "Получить код", "imp": "Загрузить код", "reset": "Сбросить всё", "sure": "Нажмите ещё раз для сброса", "made": "Скопируйте код из поля.", "ok": "Прогресс загружен.", "bad": "Код не распознан.", "none2": "Ничего не найдено.", "log": "История изменений", "logText": "Версия 3: новое оформление, шкала тиров, запасные уровни."}, "en": {"title": "Ladder to <em>Extreme</em>", "beaten": "Beaten", "tier": "Current tier", "progress": "Progress", "easyEnd": "Easier · Easy Demon", "hardEnd": "Extreme Demon · Harder", "below": "Tier below", "above": "Tier above", "first1": "this is the first tier", "last": "this is the last tier", "search": "Find a level", "filters": "Filters", "train": "Train a skill", "trainNote": "Pick skills: tiers that have them are marked on the chart and those levels come first.", "first": "Skip brings first", "firstNote": "Which reserve level replaces a skipped one. A picked skill still comes first.", "similar": "Similar", "easier": "Easier", "harder": "Harder", "hardest": "My hardest", "none": "none yet", "presets": "Presets", "saved": "Saved", "empty": "Nothing saved yet. Pick filters and save them.", "pname": "Preset name", "psave": "Save", "openT": "Open a preset", "pcode": "Paste a code", "open": "Open", "pbad": "Preset code not recognised.", "here": "you are here", "of": "of", "tierW": "tier", "skip": "Skip", "undo": "Restore skipped", "res": "in reserve", "pos": "Position", "diff": "Difficulty", "settings": "Settings", "oFx": "Effects", "oAnim": "Animations", "reserve": "My levels", "add": "Add", "aname": "Level name", "remove": "Remove", "save": "Move progress", "how": "The order is approximate. Progress is saved in this browser.", "exp": "Get code", "imp": "Load code", "reset": "Reset all", "sure": "Tap again to reset", "made": "Copy the code from the field.", "ok": "Progress loaded.", "bad": "Code not recognised.", "none2": "Nothing found.", "log": "Changelog", "logText": "Version 3: new design, tier chart, reserve levels."}};
+/* [name, creator, skills] in order from easier to harder */
+const DATA=[
+[['The Nightmare','Jax','cube ship'],['The Lightning Road','Timeless Real','cube memory'],['Platinum Adventure','Jerry','cube ship'],['Speed Racer','ZenthicAlpha','cube ship'],['Demon Mixed','','cube ship'],['X','TriAxis','cube ship'],['Death Moon','Caustic','ship ball'],['Clubstep','RobTop','ship memory'],['Theory of Everything 2','RobTop','ship wave ball']],
+[['B','motleyorc','cube ship'],['Problematic','Dhafin','wave'],['VeritY','Serponge','ship'],['Deadlocked','RobTop','wave ufo ball'],['Clubstep v2','','ship memory'],['InsanitY','Serponge','cube ship wave ball'],['Mechanical Showdown','','cube ship'],['HeLL','','wave ship']],
+[['Nine Circles','Zobros','wave'],['Jawbreaker','ZenthicAlpha','wave'],['Fairydust','','wave'],['CraZy','','ship wave'],['The Eschaton','Xender Game','memory wave'],['Forest Temple','','ship cube ufo'],['Ditched Machine','','dual'],['TOE III','','ball ship']],
+[['Windy Landscape','WOOGI1411','ship wave cube'],['Supersonic','ZenthicAlpha','dual ship memory'],['Stalemate','Nox','wave ufo'],['8o','','ship wave'],['CraZy III','','ship wave'],['Acropolis','Zobros','cube ship'],['Duelo Maestro','','dual wave'],['Denouement','','cube ship']],
+[['Acu','neigiro','wave ship'],['Cataclysm','Ggb0y','wave ship memory'],['Bloodbath','Riot','wave ship ball'],['Sonic Wave','Cyclic','wave'],['Bloodlust','Knobbelboy','wave ship dual'],['Zodiac','Bianox','wave ship'],['Tartarus','Riot','wave ship ufo'],['Slaughterhouse','icedcave','wave ship cube'],['Acheron','ryamu','wave ship'],['Tidal Wave','OniLink','wave'],['Society','Neomarbilan','wave ship'],['GRIEF','icedcave','wave ship']]
+];
+
+const DIFF=['Easy','Medium','Hard','Insane','Extreme'],SIZE=[3,3,3,3,4];
+const $=id=>document.getElementById(id);
+let S={lang:'ru',done:[],skip:[],mine:[],presets:[],skills:[],mode:'similar',oFilters:true,oPre:true,oFx:true,oAnim:true};
+try{Object.assign(S,JSON.parse(localStorage.getItem('demonLadder'))||{})}catch(e){}
+let ALL=[],TR=[],view=null;
+function build(){
+  ALL=[];TR=[];
+  DATA.forEach((l,d)=>{
+    const list=[...l.map(x=>({n:x[0],c:x[1],s:x[2].split(' '),d})),...S.mine.filter(m=>m.t==d).map(m=>({n:m.n,c:'',s:[],d}))];
+    const k=Math.ceil(list.length/SIZE[d]);let i=0;
+    for(let j=0;j<k;j++){const size=Math.ceil((list.length-i)/(k-j));const part=list.slice(i,i+size);i+=size;part.forEach(x=>x.t=TR.length);TR.push({d,name:DIFF[d]+' '+(j+1),list:part});ALL.push(...part)}
+  });
+}
+const L=()=>T[S.lang];
+function store(){try{localStorage.setItem('demonLadder',JSON.stringify(S))}catch(e){}}
+function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+function btn(text,fn){const b=el('button',text);b.onclick=()=>{fn();store();render()};return b}
+const flip=(a,v)=>a.includes(v)?a.filter(x=>x!==v):[...a,v];
+const match=x=>S.skills.every(s=>x.s.includes(s));
+/* two levels shown per tier: beaten and not skipped first, picked skills before the rest */
+function shown(tr){
+  const pool=tr.list.filter(x=>!S.skip.includes(x.n));
+  const at=x=>tr.list.indexOf(x);
+  const gone=tr.list.filter(x=>S.skip.includes(x.n));
+  const rank=x=>{const i=at(x);if(S.done.includes(x.n))return -1000;let r=i;if(S.mode=='harder')r=-i;if(S.mode=='similar'&&gone.length)r=Math.abs(i-at(gone[0]));return r+(S.skills.length&&!match(x)?100:0)};
+  return pool.sort((a,b)=>rank(a)-rank(b)).slice(0,2).sort((a,b)=>at(a)-at(b));
+}
+const here=()=>{const i=TR.findIndex(tr=>shown(tr).some(x=>!S.done.includes(x.n)));return i<0?TR.length-1:i};
+function statics(){
+  const t=L();document.documentElement.lang=S.lang;
+  $('title').innerHTML=t.title;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+  for(const [id,k] of [['q','search'],['pname','pname'],['pcode','pcode'],['aname','aname']]){$(id).placeholder=t[k];$(id).setAttribute('aria-label',t[k])}
+  const a=$('atier').value||0;$('atier').replaceChildren(...DIFF.map((x,i)=>new Option(x,i)));$('atier').value=a;
+  $('hard').replaceChildren(new Option(t.none,-1),...ALL.map((x,i)=>new Option(x.n,i)));
+  $('en').setAttribute('aria-pressed',S.lang=='en');$('ru').setAttribute('aria-pressed',S.lang=='ru');
+}
+function render(){
+  const t=L(),h=here(),v=view==null?h:Math.min(view,TR.length-1);
+  const slots=TR.flatMap(shown),count=slots.filter(x=>S.done.includes(x.n)).length,pct=Math.round(count/slots.length*100);
+  $('lead').textContent=S.lang=='ru'?`${TR.length} тиров демонов Geometry Dash, от изи до экстрима. На каждом тире два уровня, остальные в запасе.`:`${TR.length} tiers of Geometry Dash demons, from Easy to Extreme. Two levels on each tier, the rest in reserve.`;
+  $('sCount').textContent=count+'/'+slots.length;$('sTier').textContent=(h+1)+' · '+TR[h].name;$('sPct').textContent=pct+'%';$('fill').style.width=pct+'%';
+  $('chart').replaceChildren(...TR.map((tr,i)=>{const b=btn(i+1,()=>view=i);b.style.height=(30+i*108/(TR.length-1))+'px';b.title=tr.name;b.setAttribute('aria-current',i==v);if(i==TR.length-1)b.classList.add('last');if(S.skills.length&&tr.list.some(match))b.classList.add('hit');return b}));
+  $('bName').textContent=v?v+' · '+TR[v-1].name:t.first1;$('aName').textContent=v<TR.length-1?(v+2)+' · '+TR[v+1].name:t.last;
+  $('prev').disabled=!v;$('nxt').disabled=v==TR.length-1;
+  const q=$('q').value.trim().toLowerCase(),tr=TR[v],card=$('card');card.replaceChildren();
+  const list=q?ALL.filter(x=>(x.n+' '+x.c).toLowerCase().includes(q)):shown(tr);
+  if(!q){
+    const head=el('div',null,'chead'),mid=el('div'),r=el('div',null,'r');
+    mid.append(el('h2',tr.name),el('span',tr.d==4?'Extreme Demon ':DIFF[tr.d]+' Demon ','note'),el('span',`${t.tierW} ${v+1} ${t.of} ${TR.length} `,'note'));
+    if(v==h)mid.append(el('span',t.here,'here'));
+    r.append(el('div',shown(tr).filter(x=>S.done.includes(x.n)).length+'/'+shown(tr).length,'big'),el('span',t.beaten));
+    head.append(el('div',String(v+1).padStart(2,'0'),'num'),mid,r);card.append(head);
+  }
+  for(const x of list){
+    const d=S.done.includes(x.n),row=el('div',null,'lv'+(d?' done':'')),box=el('input'),mid=el('div'),meta=el('div',null,'meta');
+    box.type='checkbox';box.checked=d;box.setAttribute('aria-label',t.beaten+': '+x.n);box.onchange=()=>{S.done=flip(S.done,x.n);store();render()};
+    const name=el('h3',x.n);if(x.c)name.append(el('small','by '+x.c));mid.append(name,...x.s.map(s=>el('span',s,'tag')));
+    for(const [k,val] of [[t.pos,'#'+(ALL.indexOf(x)+1)],[t.diff,DIFF[x.d]]]){const c=el('div',k);c.append(el('b',val,'mono'));meta.append(c)}
+    const acts=el('div',null,'acts'),g=TR[x.t],gone=g.list.filter(y=>S.skip.includes(y.n)),reserve=g.list.length-gone.length-shown(g).length;
+    const sk=btn(t.skip,()=>S.skip=[...S.skip,x.n]);sk.disabled=d||reserve<1;
+    const un=btn(t.undo,()=>S.skip=S.skip.filter(n=>!g.list.some(y=>y.n===n)));un.disabled=!gone.length;
+    acts.append(sk,un,el('span',t.res+' '+reserve));mid.append(acts);
+    row.append(box,mid,meta);card.append(row);
+  }
+  if(!list.length)card.append(el('p',t.none2));
+  $('skills').replaceChildren(...[...new Set(ALL.flatMap(x=>x.s))].sort().map(s=>{const b=btn(s[0].toUpperCase()+s.slice(1),()=>S.skills=flip(S.skills,s));b.setAttribute('aria-pressed',S.skills.includes(s));return b}));
+  $('modes').replaceChildren(...['similar','easier','harder'].map(m=>{const b=btn(t[m],()=>S.mode=m);b.setAttribute('aria-pressed',S.mode==m);return b}));
+  $('plist').replaceChildren(...S.presets.flatMap((p,i)=>[btn(p.name,()=>apply(p)),btn('⧉',()=>{$('pcode').value=enc(p);$('pcode').select()}),btn('✕',()=>S.presets.splice(i,1))]));
+  if(!S.presets.length)$('plist').append(el('span',t.empty,'note'));
+  $('alist').replaceChildren(...S.mine.map((m,i)=>btn(t.remove+': '+m.n,()=>{S.mine.splice(i,1);S.done=S.done.filter(n=>n!==m.n);S.skip=S.skip.filter(n=>n!==m.n);build();setTimeout(()=>{statics();render()})})));
+  let top=-1;ALL.forEach((x,i)=>{if(S.done.includes(x.n))top=i});$('hard').value=top;
+  for(const k of ['oFilters','oPre','oFx','oAnim'])$(k).checked=S[k];
+  $('left').style.visibility=S.oFilters?'':'hidden';$('right').style.visibility=S.oPre?'':'hidden';
+  document.body.classList.toggle('fx',S.oFx);document.body.classList.toggle('anim',S.oAnim);
+}
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.trim()))));
+function apply(p){S.skills=Array.isArray(p.skills)?p.skills.map(String):p.sk?[String(p.sk)]:[];S.mode=['similar','easier','harder'].includes(p.mode)?p.mode:'similar'}
+for(const l of ['en','ru'])$(l).onclick=()=>{S.lang=l;store();statics();render()};
+$('q').oninput=render;
+$('prev').onclick=()=>{view=(view??here())-1;render()};$('nxt').onclick=()=>{view=(view??here())+1;render()};
+for(const [b,d] of [['gear','dSet'],['logBtn','dLog']])$(b).onclick=()=>{$(d).open=true;$(d).scrollIntoView()};
+for(const k of ['oFilters','oPre','oFx','oAnim'])$(k).onchange=e=>{S[k]=e.target.checked;if(k=='oFilters'&&!S[k])S.skills=[];store();render()};
+$('hard').onchange=e=>{S.done=ALL.slice(0,+e.target.value+1).map(x=>x.n);view=null;store();render()};
+$('padd').onclick=()=>{const name=$('pname').value.trim();if(!name)return $('pname').focus();S.presets.push({name,skills:S.skills,mode:S.mode});$('pname').value='';store();render()};
+$('popen').onclick=()=>{try{apply(dec($('pcode').value));$('pmsg').textContent='';store();render()}catch(e){$('pmsg').textContent=L().pbad}};
+$('aadd').onclick=()=>{const n=$('aname').value.trim();if(!n||ALL.some(x=>x.n.toLowerCase()==n.toLowerCase()))return $('aname').focus();S.mine.push({n,t:+$('atier').value});$('aname').value='';build();store();statics();render()};
+$('exp').onclick=()=>{$('code').value=enc([S.done,S.skip]);$('code').select();$('msg').textContent=L().made};
+$('load').onclick=()=>{try{const [d,s]=dec($('code').value);const ok=a=>ALL.map(x=>x.n).filter(n=>a.includes(n));const nd=ok(d),ns=ok(s);S.done=nd;S.skip=ns;view=null;store();render();$('msg').textContent=L().ok}catch(e){$('msg').textContent=L().bad}};
+let armed=false;
+$('reset').onclick=()=>{if(!armed){armed=true;$('msg').textContent=L().sure;setTimeout(()=>armed=false,4000);return}armed=false;S.done=[];S.skip=[];view=null;store();render();$('msg').textContent=''};
+build();statics();render();
+</script>
+</body>
+</html>
